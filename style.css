@@ -1,34 +1,35 @@
+/* GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
 /* RESET */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 
-/* BACKGROUND */
+/* BODY */
 body {
-    background: linear-gradient(135deg, #f5f3ff, #e9d5ff, #ddd6fe);
+    background: linear-gradient(135deg, #f9f6fc, #e9d5ff, #ddd6fe);
     color: #2e2a3b;
 }
 
 /* NAVBAR */
 nav {
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255,255,255,0.6);
     backdrop-filter: blur(14px);
     padding: 15px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid rgba(255,255,255,0.4);
 }
 
 nav h2 {
-    font-weight: 700;
-    letter-spacing: 1px;
+    color: #8A5AC2;
 }
 
-/* BUTTONS */
+/* BUTTON */
 .btn {
     background: linear-gradient(45deg, #8b5cf6, #c084fc);
     color: white;
@@ -46,7 +47,7 @@ nav h2 {
     box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4);
 }
 
-/* HERO SECTION */
+/* HERO */
 .hero {
     text-align: center;
     padding: 120px 20px 80px;
@@ -55,18 +56,13 @@ nav h2 {
 .hero h1 {
     font-size: 42px;
     font-weight: 700;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .hero p {
     font-size: 18px;
     opacity: 0.8;
-    margin-bottom: 25px;
-}
-
-.main-btn {
-    font-size: 16px;
-    padding: 12px 26px;
+    margin-bottom: 20px;
 }
 
 /* FEATURES */
@@ -79,102 +75,35 @@ nav h2 {
 
 /* CARDS */
 .card, .recipe-card, .tracker-box, .login-box {
-    background: rgba(255, 255, 255, 0.45);
+    background: rgba(255,255,255,0.55);
     backdrop-filter: blur(18px);
-    border-radius: 20px;
+    border-radius: 18px;
     padding: 20px;
     box-shadow: 0 12px 30px rgba(0,0,0,0.1);
     transition: 0.3s;
 }
 
-.card {
-    font-size: 18px;
-    font-weight: 500;
-}
-
 .card:hover, .recipe-card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-8px) scale(1.02);
 }
 
-/* LOGIN PAGE FIX */
-.center {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}
-
-.login-box {
-    width: 300px;
-    text-align: center;
-}
-
-.login-box h2 {
-    margin-bottom: 20px;
-}
-
-.login-box input {
-    width: 100%;
-    padding: 10px;
-    margin: 8px 0;
-    border-radius: 10px;
-    border: none;
-}
-
-.login-box button {
-    width: 100%;
-    padding: 10px;
-    margin-top: 10px;
-}
-
-/* TRACKER */
-.tracker {
-    text-align: center;
-    padding: 50px 20px;
-}
-
-.tracker-box {
-    width: 320px;
-    margin: auto;
-}
-
-.tracker-box input {
-    width: 100%;
-    padding: 10px;
-    margin: 8px 0;
-    border-radius: 10px;
-    border: none;
-}
-
-/* MEAL LIST */
-#mealList li {
-    background: rgba(255,255,255,0.5);
-    margin: 10px auto;
-    padding: 10px;
-    border-radius: 12px;
-    width: 300px;
-    font-size: 14px;
-}
-
-/* RECOMMEND */
-.recommend {
-    text-align: center;
-    padding: 40px;
-}
-
+/* RECIPE GRID */
 .recipe-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
     gap: 25px;
+    padding: 20px;
 }
 
+/* RECIPE CARD */
 .recipe-card {
-    width: 220px;
+    text-align: center;
 }
 
 .recipe-card img {
     width: 100%;
+    height: 140px;
+    object-fit: cover;
     border-radius: 12px;
 }
 
@@ -187,17 +116,7 @@ nav h2 {
     margin: 20px 0;
 }
 
-/* CHART */
-.chart-box {
-    width: 320px;
-    margin: 30px auto;
-}
-
-/* DARK MODE */
-.dark {
-    background: #1a1625;
-    color: #fff;
-}
+/* MODAL */
 .modal {
     display: none;
     position: fixed;
@@ -211,9 +130,10 @@ nav h2 {
     background: white;
     margin: 8% auto;
     padding: 20px;
-    width: 300px;
+    width: 320px;
     border-radius: 15px;
     text-align: center;
+    animation: fadeIn 0.3s ease;
 }
 
 .modal-content img {
@@ -221,12 +141,30 @@ nav h2 {
     border-radius: 10px;
 }
 
-.close {
-    float: right;
-    font-size: 20px;
-    cursor: pointer;
+/* LOGIN CENTER */
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
 }
-.recipe-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+
+/* TRACKER */
+.tracker {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.tracker-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: none;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.9);}
+    to {opacity: 1; transform: scale(1);}
 }

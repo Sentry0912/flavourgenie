@@ -1,58 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Recommendations</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>Recipes</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav>
     <h2>🍳 FlavourGenie</h2>
     <a href="index.html" class="btn">Home</a>
 </nav>
 
-<!-- MAIN SECTION -->
 <section class="recommend">
-    <h1>🤖 Explore Recipes</h1>
+    <h1>Explore Recipes 🍽️</h1>
 
-    <!-- CATEGORY FILTER -->
-    <div style="margin-bottom:15px;">
+    <div class="filters">
         <button class="btn" onclick="filterCategory('all')">All</button>
         <button class="btn" onclick="filterCategory('healthy')">Healthy</button>
         <button class="btn" onclick="filterCategory('junk')">Junk</button>
         <button class="btn" onclick="filterCategory('protein')">Protein</button>
     </div>
 
-    <!-- SEARCH -->
     <input type="text" id="search" placeholder="Search recipes..." onkeyup="searchRecipe()">
 
     <p id="noResults" style="display:none;">No recipes found 😕</p>
 
-    <!-- RECIPES -->
     <div class="recipe-container" id="recipes"></div>
 </section>
 
-<!-- POPUP MODAL -->
 <div id="recipeModal" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
 
         <img id="modalImg">
-
         <h2 id="modalTitle"></h2>
         <p id="modalCalories"></p>
         <p id="modalType"></p>
-
         <p id="modalIngredients"></p>
         <p id="modalSteps"></p>
     </div>
 </div>
 
-<!-- IMPORTANT: ORDER MATTERS -->
 <script src="recipes.js"></script>
 <script src="script.js"></script>
-
 </body>
 </html>

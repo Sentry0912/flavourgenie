@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <meta charset="UTF-8">
-    <title>Food Tracker</title>
-    <link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<title>Tracker</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -14,23 +13,22 @@
 </nav>
 
 <section class="tracker">
-    <h1>🍽️ Track Your Meal</h1>
+    <h1>Track Your Meals 🍽️</h1>
 
     <div class="tracker-box">
         <input type="text" id="food" placeholder="Food Name">
         <input type="number" id="calories" placeholder="Calories">
         <input type="time" id="time">
-        <button onclick="addMeal()">Add Meal</button>
-        <button onclick="clearMeals()">Clear All</button>
+        <button class="btn" onclick="addMeal()">Add Meal</button>
+        <button class="btn" onclick="clearMeals()">Clear</button>
     </div>
 
-    <h2>Your Today’s Meals</h2>
     <ul id="mealList"></ul>
-
     <h3 id="totalCalories"></h3>
+
     <div class="chart-box">
-    <canvas id="calorieChart"></canvas>
-</div>
+        <canvas id="calorieChart"></canvas>
+    </div>
 </section>
 
 <script src="script.js"></script>

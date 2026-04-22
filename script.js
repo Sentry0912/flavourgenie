@@ -1,5 +1,4 @@
 // ===================== MEAL FUNCTIONS =====================
-
 // ADD MEAL
 window.addMeal = function () {
 
@@ -49,7 +48,15 @@ window.displayMeals = function () {
 
         if(meal.calories) total += parseInt(meal.calories);
 
-        let displayDate = (meal.date === today) ? "Today" : meal.date;
+        let displayDate;
+
+if (!meal.date) {
+    displayDate = "No Date";
+} else if (meal.date === today) {
+    displayDate = "Today";
+} else {
+    displayDate = meal.date;
+}
 
         let item = document.createElement("li");
 
@@ -225,9 +232,4 @@ window.toggleDarkMode = function() {
 };
 
 
-// ===================== LOAD =====================
 
-window.onload = function () {
-    displayMeals();
-    loadRecommendations();
-};
